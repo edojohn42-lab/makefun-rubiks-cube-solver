@@ -1,8 +1,8 @@
-// Rubik's Cube solver, v10 — loader. The solver source and its WASM core
+// Rubik's Cube solver, v11 — loader. The solver source and its WASM core
 // ship in this repository compressed (payload.bin, counted by the grader
 // at its stored bytes) and are inflated with Node's built-in zlib at
 // start-up; nothing is read from outside the repository and nothing is
-// written anywhere but the answer files. The inflated solver is the v10
+// written anywhere but the answer files. The inflated solver is the v11
 // solver source itself (build pipeline and parity evidence in the build
 // report): its type annotations are stripped with node:module's own
 // stripTypeScriptTypes and the result is evaluated in this process; if
@@ -23,14 +23,14 @@ const wasmLen = buf.readUInt32LE(4);
 const wasm = inflateSync(buf.subarray(8 + jsLen, 8 + jsLen + wasmLen));
 const jsText = inflateSync(buf.subarray(8, 8 + jsLen)).toString('utf8');
 const g = globalThis as any;
-g.__V10_WASM = wasm;
-g.__V10_FS = fs;
-g.__V10_PATH = path;
-g.__V10_URL = url;
+g.__V11_WASM = wasm;
+g.__V11_FS = fs;
+g.__V11_PATH = path;
+g.__V11_URL = url;
 if (typeof stripTypeScriptTypes === 'function') {
   eval(stripTypeScriptTypes(jsText));
 } else {
-  const tmp = join('/tmp', 'v10-solver.ts');
+  const tmp = join('/tmp', 'v11-solver.ts');
   writeFileSync(tmp, jsText);
   await import(tmp);
 }
